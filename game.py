@@ -11,8 +11,13 @@ class Game:
         
         self.screen = pygame.display.set_mode((Settings.WIDTH, Settings.HEIGHT))
         self.clock = pygame.time.Clock()
-        self.font = pygame.font.Font(None, 36)
-        self.large_font = pygame.font.Font(None, 72)
+        pygame.font.init()
+        try:
+            self.font = pygame.font.SysFont("microsoftyahei,simhei,simsun,arial", 36)
+            self.large_font = pygame.font.SysFont("microsoftyahei,simhei,simsun,arial", 72)
+        except:
+            self.font = pygame.font.Font(None, 36)
+            self.large_font = pygame.font.Font(None, 72)
         
         self.snake = Snake()
         self.food = Food()
